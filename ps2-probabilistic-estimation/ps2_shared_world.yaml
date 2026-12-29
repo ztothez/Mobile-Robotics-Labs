@@ -1,0 +1,64 @@
+world:
+  height: 8
+  width: 8
+  step_time: 0.30
+  sample_time: 0.30
+  offset: [0, 0]
+  control_mode: 'auto'
+  collision_mode: 'stop'
+
+robot:
+  - name: 'ps2_robot'
+    kinematics: {name: 'diff'}
+    shape: {name: 'circle', radius: 0.18}
+    state: [1.0, 1.0, 1.5707963267948966]
+    goal: [7.0, 1.0, -1.5707963267948966]
+    vel_max: [0.8, 1.2]
+    vel_min: [-0.2, -1.2]
+    sensors:
+      - name: 'lidar2d'
+        range_min: 0.05
+        range_max: 2.5
+        angle_range: 6.283185307179586
+        number: 48
+        noise: false
+        offset: [0.0, 0.0, 0.0]
+        plot:
+          alpha: 0.20
+    plot:
+      show_goal: false
+      show_trajectory: true
+      keep_traj_length: 1000
+
+obstacle:
+  - name: 'outer_bottom'
+    shape: {name: 'linestring', vertices: [[0.0, 0.0], [8.0, 0.0]]}
+    state: [0, 0, 0]
+  - name: 'outer_right'
+    shape: {name: 'linestring', vertices: [[8.0, 0.0], [8.0, 8.0]]}
+    state: [0, 0, 0]
+  - name: 'outer_top'
+    shape: {name: 'linestring', vertices: [[8.0, 8.0], [0.0, 8.0]]}
+    state: [0, 0, 0]
+  - name: 'outer_left'
+    shape: {name: 'linestring', vertices: [[0.0, 8.0], [0.0, 0.0]]}
+    state: [0, 0, 0]
+  - name: 'shelf_1'
+    shape: {name: 'linestring', vertices: [[2.0, 0.0], [2.0, 6.0]]}
+    state: [0, 0, 0]
+  - name: 'shelf_2'
+    shape: {name: 'linestring', vertices: [[4.0, 8.0], [4.0, 2.0]]}
+    state: [0, 0, 0]
+  - name: 'shelf_3'
+    shape: {name: 'linestring', vertices: [[6.0, 0.0], [6.0, 5.0]]}
+    state: [0, 0, 0]
+  # Mid-route signature: visible while the robot descends aisle 2.
+  # It leaves 0.50 m clearance to the centreline x=3.
+  - name: 'mid_signature'
+    shape: {name: 'linestring', vertices: [[4.0, 4.6], [3.5, 4.6]]}
+    state: [0, 0, 0]
+  # Late-route signature: a different position and length in aisle 4.
+  # It leaves 0.50 m clearance to the centreline x=7.
+  - name: 'late_signature'
+    shape: {name: 'linestring', vertices: [[8.0, 5.8], [7.5, 5.8]]}
+    state: [0, 0, 0]
